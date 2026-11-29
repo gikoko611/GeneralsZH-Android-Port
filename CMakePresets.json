@@ -332,7 +332,7 @@
             "inherits": "default-vcpkg",
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/build/${presetName}",
-            "description": "Experimental 32-bit Android port for ARMv7 phones. Uses the native D3D8-to-GLES3 renderer; no Vulkan/DXVK runtime. Requires NDK r26+, VCPKG_ROOT and the local DXVK headers used by CompatLib.",
+            "description": "32-bit Android ARMv7 build for older phones. Links the native D3D8-to-GLES3 renderer and uses DXVK headers only (no Vulkan/DXVK runtime build). Requires NDK r26+, vcpkg and the DXVK headers submodule.",
             "cacheVariables": {
                 "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
                 "CMAKE_BUILD_TYPE": "RelWithDebInfo",
@@ -358,7 +358,9 @@
                 "RTS_BUILD_CORE_TOOLS": "OFF",
                 "RTS_BUILD_ZEROHOUR_TOOLS": "OFF",
                 "RTS_BUILD_ZEROHOUR_EXTRAS": "OFF",
-                "RTS_GAMEMEMORY_ENABLE": "OFF"
+                "RTS_GAMEMEMORY_ENABLE": "OFF",
+                "RTS_BUILD_ZEROHOUR": "ON",
+                "SAGE_ANDROID_GLES_ONLY": "ON"
             },
             "environment": {
                 "PKG_CONFIG_PATH": ""
