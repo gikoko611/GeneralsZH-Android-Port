@@ -31,9 +31,6 @@ jobs:
         with:
           submodules: false
 
-      - name: Initialize DXVK headers submodule only
-        run: git submodule update --init references/fbraz3-dxvk
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -58,11 +55,9 @@ jobs:
           git clone https://github.com/microsoft/vcpkg.git "$VCPKG_ROOT"
           "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
 
-      - name: Verify NDK and required DXVK headers
+      - name: Verify NDK toolchain
         run: |
           test -f "$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake"
-          test -d references/fbraz3-dxvk/include/native/windows
-          test -d references/fbraz3-dxvk/include/native/directx
           test -x "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
 
       - name: Build Zero Hour ARMv7 engine with GLES
