@@ -22,7 +22,7 @@ cmake --build "${BUILD_DIR}" --target z_generals -j"${GX_BUILD_JOBS:-2}"
 READELF="${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
 if [[ ! -x "$READELF" ]]; then READELF="$(find "${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt" -name llvm-readelf -type f | head -1)"; fi
 GAME_LIB="${BUILD_DIR}/GeneralsMD/Code/Main/libmain.so"
-test -n "$GAME_LIB" || { echo "ERROR: libmain.so was not produced"; exit 1; }
+test -f "$GAME_LIB" || { echo "ERROR: libmain.so was not produced"; exit 1; }
 HEADER="$("$READELF" -h "$GAME_LIB")"
 grep -q "ELF32" <<<"$HEADER" || { echo "ERROR: output is not ELF32"; exit 1; }
 grep -Eq "ARM|ARM EABI" <<<"$HEADER" || { echo "ERROR: output is not ARMv7"; exit 1; }
