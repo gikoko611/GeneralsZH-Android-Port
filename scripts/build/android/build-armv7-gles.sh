@@ -11,9 +11,7 @@ for tool in cmake ninja pkg-config git; do
 done
 test -f "${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake"
 test -f "${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
-test -d "${ROOT}/references/fbraz3-dxvk/include/native/windows" && test -d "${ROOT}/references/fbraz3-dxvk/include/native/directx" || {
-  echo "Missing DXVK headers submodule. Run: git submodule update --init references/fbraz3-dxvk"; exit 1;
-}
+# The GLES-only preset uses min-dx8-sdk for D3D8 API headers and does not need DXVK.
 cd "${ROOT}"
 echo "==> Configure ARMv7 / GLES preset"
 cmake --preset android-gles-armv7
