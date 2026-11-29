@@ -30,6 +30,21 @@ target_include_directories(d3d8gles PRIVATE
 
 # Android GLES-only builds use MinGW-w64's architecture-independent D3D8
 # interface headers. Add the directory directly to this target: relying on
+# d3d8lib's transitive INTERFACE include path did not propagate to the
+# standalone renderer target in the generated Ninja compile command.
+if(SAGE_ANDROID_GLES_ONLY)
+    set(_gx_mingw_w64_include "/usr/share/mingw-w64/include")
+    foreach(_gx_header d3d8.h objbase.h windows.h)
+        if(NOT EXISTS "${_gx_mingw_w64_include}/${_gx_header}")
+            message(FATAL_ERROR "Missing MinGW-w64 header: ${_gx_mingw_w64_include}/${_gx_header}")
+        endif()
+    endforeach()
+    target_include_directories(d3d8gles SYSTEM PRIVATE "${_gx_mingw_w64_include}")
+    unset(_gx_mingw_w64_include)
+endif()
+
+# Android GLES-only builds use MinGW-w64's architecture-independent D3D8
+# interface headers. Add the directory directly to this target: relying on
 # d3d8lib's transitive INTERFACE include path did not propagate to this
 # standalone renderer target in the generated Ninja compile command.
 if(SAGE_ANDROID_GLES_ONLY)
