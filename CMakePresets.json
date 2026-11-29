@@ -212,7 +212,7 @@
             "cacheVariables": {
                 "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
                 "CMAKE_BUILD_TYPE": "RelWithDebInfo",
-                "SAGE_USE_DX8": "OFF",
+                "SAGE_USE_DX8": "ON",
                 "SAGE_USE_SDL3": "ON",
                 "SAGE_USE_OPENAL": "ON",
                 "SAGE_USE_GLM": "ON",
@@ -332,7 +332,7 @@
             "inherits": "default-vcpkg",
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/build/${presetName}",
-            "description": "Experimental 32-bit Android build for ARMv7 phones. Uses the native D3D8-to-GLES3 renderer and DXVK headers only; no Vulkan/DXVK runtime. Requires Android NDK r26+, vcpkg and the DXVK header submodule.",
+            "description": "Experimental 32-bit Android build for ARMv7 phones. Uses the native D3D8-to-GLES3 renderer with DirectX 8 API headers from min-dx8-sdk; no Vulkan/DXVK runtime. Requires Android NDK r26+ and vcpkg.",
             "cacheVariables": {
                 "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
                 "CMAKE_BUILD_TYPE": "RelWithDebInfo",
