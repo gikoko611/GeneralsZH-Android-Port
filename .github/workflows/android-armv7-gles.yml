@@ -10,6 +10,7 @@ on:
       - 'cmake/**'
       - 'Core/**'
       - 'GeneralsMD/**'
+      - 'Generals/Code/CompatLib/**'
       - 'scripts/build/android/build-armv7-gles.sh'
       - '.github/workflows/android-armv7-gles.yml'
 
