@@ -71,17 +71,19 @@ static unsigned int GetDoubleClickTime()
 #ifndef WINBOOL
 typedef int WINBOOL;
 #endif
+// Use the canonical struct names: wnd_compat.h and gdi_compat.h
+// forward-declare struct RECT/POINT/SIZE (not tagRECT typedef aliases).
 #ifndef _GX_RECT_DEFINED
 #define _GX_RECT_DEFINED
-typedef struct tagRECT { LONG left, top, right, bottom; } RECT;
+struct RECT { LONG left, top, right, bottom; };
 #endif
 #ifndef _GX_POINT_DEFINED
 #define _GX_POINT_DEFINED
-typedef struct tagPOINT { LONG x, y; } POINT;
+struct POINT { LONG x, y; };
 #endif
 #ifndef _GX_SIZE_DEFINED
 #define _GX_SIZE_DEFINED
-typedef struct tagSIZE { LONG cx, cy; } SIZE;
+struct SIZE { LONG cx, cy; };
 #endif
 #ifndef _GX_PALETTEENTRY_DEFINED
 #define _GX_PALETTEENTRY_DEFINED
@@ -112,6 +114,9 @@ typedef union _LARGE_INTEGER {
 #endif
 #ifndef E_NOINTERFACE
 #define E_NOINTERFACE ((HRESULT)0x80004002L)
+#endif
+#ifndef E_FAIL
+#define E_FAIL ((HRESULT)0x80004005L)
 #endif
 #endif
 
