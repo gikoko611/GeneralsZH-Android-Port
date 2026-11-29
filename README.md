@@ -153,6 +153,10 @@ export ANDROID_NDK_HOME=~/Android/Sdk/ndk/<version>
 A fork can also build in GitHub Actions (**Actions tab → Build Android → Run
 workflow**, manual only; that workflow ships the 30 Hz engine only).
 
+### 🧪 Experimental 32-bit ARM build
+
+A separate, incomplete `armeabi-v7a` / OpenGL ES build experiment for older 32-bit Android phones is tracked on the [`port/armeabi-v7a-redmi9a` branch](../../tree/port/armeabi-v7a-redmi9a). It currently adds an ARMv7 CMake/vcpkg configuration and an engine-build verification script; **it is not yet an installable APK**. See [`docs/port/ANDROID_ARMV7_EXPERIMENT.md`](docs/port/ANDROID_ARMV7_EXPERIMENT.md) for the remaining dependency and device-test gates.
+
 ### 🔧 Build configurations (CMake presets)
 
 | Preset | Target | Renderer / stack |
