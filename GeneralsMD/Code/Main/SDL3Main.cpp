@@ -54,9 +54,9 @@
 #include <filesystem>
 #include <string>
 #endif
-#if defined(__ANDROID__)
-// GeneralsX @feature Android port 10/07/2026 Optional custom Vulkan driver
-// loading (Adreno/Turnip), see TryLoadCustomVulkanDriver() below.
+#if defined(__ANDROID__) && defined(SAGE_ANDROID_ADRENOTOOLS)
+// Optional Adreno/Turnip custom Vulkan driver support is compiled only when
+// libadrenotools is enabled by the Android CMake preset.
 #include <jni.h>
 #include <dlfcn.h>
 #include <adrenotools/driver.h>
@@ -282,7 +282,7 @@ static void FilterPipeWireOpenAL()
 	#endif
 }
 
-#if defined(__ANDROID__)
+#if defined(__ANDROID__) && defined(SAGE_ANDROID_ADRENOTOOLS)
 /**
  * TryLoadCustomVulkanDriver
  *
@@ -434,7 +434,7 @@ static void TryLoadCustomVulkanDriver(const char *internalPath)
 	fprintf(stderr, "INFO: Loaded custom Vulkan driver '%s' via libadrenotools (hookLibDir=%s)\n",
 	        driverName, hookLibDir.c_str());
 }
-#endif // __ANDROID__
+#endif // __ANDROID__ && SAGE_ANDROID_ADRENOTOOLS
 
 /**
  * CreateGameEngine
@@ -1144,7 +1144,7 @@ int main(int argc, char* argv[])
 		}
 		FilterPipeWireOpenAL();
 
-#if defined(__ANDROID__)
+#if defined(__ANDROID__) && defined(SAGE_ANDROID_ADRENOTOOLS)
 		if (useVulkan) {
 			// Must run before SDL_Vulkan_LoadLibrary()/DXVK's own internal
 			// dlopen("libvulkan.so") below -- see TryLoadCustomVulkanDriver().
