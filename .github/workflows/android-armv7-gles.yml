@@ -61,7 +61,8 @@ jobs:
       - name: Verify NDK and required DXVK headers
         run: |
           test -f "$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake"
-          test -f references/fbraz3-dxvk/include/native/d3d8.h
+          test -d references/fbraz3-dxvk/include/native/windows
+          test -d references/fbraz3-dxvk/include/native/directx
           test -x "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
 
       - name: Build Zero Hour ARMv7 engine with GLES
