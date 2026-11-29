@@ -265,23 +265,19 @@ Cflags: -I\${includedir}
   message(STATUS "DXVK d3d8 library:     ${DXVK_D3D8_LIB}")
 
 elseif(ANDROID AND SAGE_ANDROID_GLES_ONLY)
-  # ARMv7 / GLES-only Android build: the custom GLES renderer still compiles
-  # against the Direct3D 8 API declarations, but DXVK's native include tree
-  # intentionally does not ship the D3D8 SDK header set. Fetch the header-only
-  # min-dx8-sdk source without adding its Windows import-library target; Android
-  # provides the Win32 compatibility types through CompatLib.
-  FetchContent_Declare(
-    dx8_headers
-    GIT_REPOSITORY https://github.com/TheSuperHackers/min-dx8-sdk.git
-    GIT_TAG        7bddff8c01f5fb931c3cb73d4aa8e66d303d97bc
-  )
-  FetchContent_GetProperties(dx8_headers)
-  if(NOT dx8_headers_POPULATED)
-    FetchContent_Populate(dx8_headers)
+  # The GLES backend needs D3D8 interface declarations only. Use the
+  # architecture-independent MinGW-w64 header set (headers only; no Windows
+  # libraries are linked) so d3d8.h, objbase.h and windows.h stay consistent.
+  # The actual Win32 compatibility implementation remains in CompatLib.
+  set(MINGW_W64_INCLUDE_DIR "/usr/share/mingw-w64/include")
+  if(NOT EXISTS "${MINGW_W64_INCLUDE_DIR}/d3d8.h" OR
+     NOT EXISTS "${MINGW_W64_INCLUDE_DIR}/objbase.h" OR
+     NOT EXISTS "${MINGW_W64_INCLUDE_DIR}/windows.h")
+    message(FATAL_ERROR "Android GLES-only build requires mingw-w64-common headers (d3d8.h/objbase.h/windows.h).")
   endif()
-  target_include_directories(d3d8lib INTERFACE "${dx8_headers_SOURCE_DIR}")
+  target_include_directories(d3d8lib INTERFACE "${MINGW_W64_INCLUDE_DIR}")
   target_compile_definitions(d3d8lib INTERFACE BUILD_WITH_D3D8)
-  message(STATUS "Android GLES-only: using min-dx8-sdk headers only; skipping DXVK/Vulkan runtime build")
+  message(STATUS "Android GLES-only: using MinGW-w64 D3D8 headers only; skipping DXVK/Vulkan runtime build")
 
 elseif(ANDROID)
   # Android: Build DXVK 2.6 from source using Meson + the NDK clang cross toolchain.
