@@ -264,6 +264,19 @@ Cflags: -I\${includedir}
   message(STATUS "DXVK source directory: ${DXVK_SOURCE_DIR}")
   message(STATUS "DXVK d3d8 library:     ${DXVK_D3D8_LIB}")
 
+elseif(ANDROID AND SAGE_ANDROID_GLES_ONLY)
+  # ARMv7 / GLES-only Android build: CompatLib and d3d8gles still need
+  # DXVK's Direct3D header set, but the game does not use DXVK at runtime.
+  # Do not configure Meson, Vulkan, glslang, or build the DXVK shared libs.
+  set(DXVK_LOCAL_FORK_DIR "${CMAKE_SOURCE_DIR}/references/fbraz3-dxvk")
+  if(NOT EXISTS "${DXVK_LOCAL_FORK_DIR}/include/native/d3d8.h")
+    message(FATAL_ERROR "Android GLES-only build needs the DXVK header checkout at references/fbraz3-dxvk (include/native/d3d8.h missing).")
+  endif()
+  set(DXVK_SOURCE_DIR "${DXVK_LOCAL_FORK_DIR}")
+  set(dxvk_SOURCE_DIR "${DXVK_LOCAL_FORK_DIR}" CACHE PATH "DXVK header source directory")
+  set(DXVK_INCLUDE_DIR "${DXVK_LOCAL_FORK_DIR}/include/native" CACHE PATH "DXVK headers")
+  message(STATUS "Android GLES-only: using DXVK headers only; skipping Vulkan/DXVK runtime build")
+
 elseif(ANDROID)
   # Android: Build DXVK 2.6 from source using Meson + the NDK clang cross toolchain.
   # GeneralsX @build Android port 06/07/2026
