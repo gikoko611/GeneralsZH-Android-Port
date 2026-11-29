@@ -29,7 +29,10 @@ jobs:
       - name: Checkout repository and submodules
         uses: actions/checkout@v4
         with:
-          submodules: recursive
+          submodules: false
+
+      - name: Initialize DXVK headers submodule only
+        run: git submodule update --init references/fbraz3-dxvk
 
       - name: Set up Java
         uses: actions/setup-java@v4
