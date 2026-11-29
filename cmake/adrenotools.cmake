@@ -23,7 +23,10 @@
 # file is absent and TryLoadCustomVulkanDriver() is a no-op on phones that
 # don't need it (non-Adreno GPUs, or Adreno with a stock driver that
 # already handles 1.3).
-if(ANDROID)
+option(SAGE_ANDROID_ADRENOTOOLS "Enable optional Adreno custom Vulkan driver loading" ON)
+
+if(ANDROID AND SAGE_ANDROID_ADRENOTOOLS)
+    add_compile_definitions(SAGE_ANDROID_ADRENOTOOLS=1)
     set(GEN_INSTALL_TARGET OFF CACHE BOOL "" FORCE)
     FetchContent_Declare(
         adrenotools
