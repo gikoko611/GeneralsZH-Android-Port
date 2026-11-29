@@ -23,9 +23,15 @@
 # file is absent and TryLoadCustomVulkanDriver() is a no-op on phones that
 # don't need it (non-Adreno GPUs, or Adreno with a stock driver that
 # already handles 1.3).
-option(SAGE_ANDROID_ADRENOTOOLS "Enable optional Adreno custom Vulkan driver loading" ON)
+# GLES-only ARMv7 builds must never configure libadrenotools: it supports only
+# arm64-v8a and is exclusively used by the Vulkan/Turnip runtime path.
+if(ANDROID AND SAGE_ANDROID_GLES_ONLY)
+    set(SAGE_ANDROID_ADRENOTOOLS OFF CACHE BOOL "Disabled for GLES-only Android builds" FORCE)
+else()
+    option(SAGE_ANDROID_ADRENOTOOLS "Enable optional Adreno custom Vulkan driver loading" ON)
+endif()
 
-if(ANDROID AND SAGE_ANDROID_ADRENOTOOLS)
+if(ANDROID AND SAGE_ANDROID_ADRENOTOOLS AND NOT SAGE_ANDROID_GLES_ONLY)
     add_compile_definitions(SAGE_ANDROID_ADRENOTOOLS=1)
     set(GEN_INSTALL_TARGET OFF CACHE BOOL "" FORCE)
     FetchContent_Declare(
