@@ -18,6 +18,10 @@ and Adreno-specific driver hooks must not be copied into an ARMv7 APK.
 
 ## Configure and compile the engine
 
+The `android-gles-armv7` CMake preset enables the Zero Hour target, statically links `d3d8gles`, and sets `SAGE_ANDROID_GLES_ONLY=ON`. In this mode `cmake/dx8.cmake` supplies DXVK headers to the compatibility layer but skips building DXVK's Vulkan runtime libraries. The standard ARM64 preset and packaging path remain unchanged.
+
+A GitHub Actions workflow is provided at `.github/workflows/android-armv7-gles.yml`; it builds on an Ubuntu x86_64 runner and uploads the engine plus CMake diagnostics. The workflow result, not the existence of the preset, determines whether the source currently compiles.
+
 On a Linux x86_64 build host with Android NDK r26+, a full vcpkg checkout,
 CMake 3.25+, Ninja, Meson and pkg-config:
 
