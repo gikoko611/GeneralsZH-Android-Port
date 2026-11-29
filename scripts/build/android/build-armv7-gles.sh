@@ -11,7 +11,7 @@ for tool in cmake ninja pkg-config git; do
 done
 test -f "${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake"
 test -f "${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
-test -f "${ROOT}/references/fbraz3-dxvk/include/native/d3d8.h" || {
+test -d "${ROOT}/references/fbraz3-dxvk/include/native/windows" && test -d "${ROOT}/references/fbraz3-dxvk/include/native/directx" || {
   echo "Missing DXVK headers submodule. Run: git submodule update --init references/fbraz3-dxvk"; exit 1;
 }
 cd "${ROOT}"
