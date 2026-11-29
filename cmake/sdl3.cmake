@@ -44,6 +44,16 @@ if(SAGE_USE_SDL3)
     set(SDL_X11 ON CACHE BOOL "Enable X11 support (Linux)" FORCE)
     set(SDL_CAMERA OFF CACHE BOOL "Disable camera (unused)" FORCE)
     set(SDL_QSPI OFF CACHE BOOL "Disable QSPI (unused)" FORCE)
+
+    # The experimental ARMv7 target uses the in-tree D3D8-to-GLES3 renderer.
+    # Do not build SDL's Vulkan/GPU backends for this variant: it must remain
+    # independent of Vulkan loaders and ARM64-only custom-driver tooling.
+    if(ANDROID AND SAGE_ANDROID_GLES_ONLY)
+        set(SDL_GPU OFF CACHE BOOL "Disable SDL GPU API for GLES-only Android" FORCE)
+        set(SDL_RENDER_GPU OFF CACHE BOOL "Disable SDL GPU renderer for GLES-only Android" FORCE)
+        set(SDL_VULKAN OFF CACHE BOOL "Disable Vulkan for GLES-only Android" FORCE)
+        set(SDL_RENDER_VULKAN OFF CACHE BOOL "Disable Vulkan renderer for GLES-only Android" FORCE)
+    endif()
     
     FetchContent_MakeAvailable(SDL3)
     
