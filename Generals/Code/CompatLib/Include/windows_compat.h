@@ -12,8 +12,8 @@
 // GeneralsX @build BenderAI 12/02/2026 Include DXVK Windows types FIRST
 // CRITICAL: On Linux, DXVK provides core Windows types (WINBOOL, LARGE_INTEGER, PALETTEENTRY, etc.)
 // Must be included BEFORE our compatibility layer so d3d8types.h can find them!
-#ifndef _WIN32
-#include <windows_base.h>  // DXVK's minimal Windows API (DWORD, BOOL, WINBOOL, LARGE_INTEGER, etc.)
+#if !defined(_WIN32) && !defined(__ANDROID__)
+#include <windows_base.h>  // DXVK's minimal Windows API for desktop Linux builds.
 #endif
 
 #ifndef CALLBACK
