@@ -269,7 +269,7 @@ elseif(ANDROID AND SAGE_ANDROID_GLES_ONLY)
   # DXVK's Direct3D header set, but the game does not use DXVK at runtime.
   # Do not configure Meson, Vulkan, glslang, or build the DXVK shared libs.
   set(DXVK_LOCAL_FORK_DIR "${CMAKE_SOURCE_DIR}/references/fbraz3-dxvk")
-  if(NOT EXISTS "${DXVK_LOCAL_FORK_DIR}/include/native/d3d8.h")
+  if(NOT EXISTS "${DXVK_LOCAL_FORK_DIR}/include/native/windows" OR NOT EXISTS "${DXVK_LOCAL_FORK_DIR}/include/native/directx")
     message(FATAL_ERROR "Android GLES-only build needs the DXVK header checkout at references/fbraz3-dxvk (include/native/d3d8.h missing).")
   endif()
   set(DXVK_SOURCE_DIR "${DXVK_LOCAL_FORK_DIR}")
