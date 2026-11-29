@@ -265,17 +265,23 @@ Cflags: -I\${includedir}
   message(STATUS "DXVK d3d8 library:     ${DXVK_D3D8_LIB}")
 
 elseif(ANDROID AND SAGE_ANDROID_GLES_ONLY)
-  # ARMv7 / GLES-only Android build: CompatLib and d3d8gles still need
-  # DXVK's Direct3D header set, but the game does not use DXVK at runtime.
-  # Do not configure Meson, Vulkan, glslang, or build the DXVK shared libs.
-  set(DXVK_LOCAL_FORK_DIR "${CMAKE_SOURCE_DIR}/references/fbraz3-dxvk")
-  if(NOT EXISTS "${DXVK_LOCAL_FORK_DIR}/include/native/windows" OR NOT EXISTS "${DXVK_LOCAL_FORK_DIR}/include/native/directx")
-    message(FATAL_ERROR "Android GLES-only build needs the DXVK header checkout at references/fbraz3-dxvk (include/native/d3d8.h missing).")
+  # ARMv7 / GLES-only Android build: the custom GLES renderer still compiles
+  # against the Direct3D 8 API declarations, but DXVK's native include tree
+  # intentionally does not ship the D3D8 SDK header set. Fetch the header-only
+  # min-dx8-sdk source without adding its Windows import-library target; Android
+  # provides the Win32 compatibility types through CompatLib.
+  FetchContent_Declare(
+    dx8_headers
+    GIT_REPOSITORY https://github.com/TheSuperHackers/min-dx8-sdk.git
+    GIT_TAG        7bddff8c01f5fb931c3cb73d4aa8e66d303d97bc
+  )
+  FetchContent_GetProperties(dx8_headers)
+  if(NOT dx8_headers_POPULATED)
+    FetchContent_Populate(dx8_headers)
   endif()
-  set(DXVK_SOURCE_DIR "${DXVK_LOCAL_FORK_DIR}")
-  set(dxvk_SOURCE_DIR "${DXVK_LOCAL_FORK_DIR}" CACHE PATH "DXVK header source directory")
-  set(DXVK_INCLUDE_DIR "${DXVK_LOCAL_FORK_DIR}/include/native" CACHE PATH "DXVK headers")
-  message(STATUS "Android GLES-only: using DXVK headers only; skipping Vulkan/DXVK runtime build")
+  target_include_directories(d3d8lib INTERFACE "${dx8_headers_SOURCE_DIR}")
+  target_compile_definitions(d3d8lib INTERFACE BUILD_WITH_D3D8)
+  message(STATUS "Android GLES-only: using min-dx8-sdk headers only; skipping DXVK/Vulkan runtime build")
 
 elseif(ANDROID)
   # Android: Build DXVK 2.6 from source using Meson + the NDK clang cross toolchain.
