@@ -36,6 +36,16 @@ target_include_directories(core_wwcommon INTERFACE
     WWSaveLoad
 )
 
+# Android's min-dx8-sdk headers include <objbase.h> directly from
+# WWMath translation units (for example d3dx8math.h -> d3d8.h).
+# Keep the COM shim on the shared WWVegas interface so every consumer
+# compiling those headers receives the Android-only include directory.
+if(ANDROID)
+    target_include_directories(core_wwcommon INTERFACE
+        ${CMAKE_SOURCE_DIR}/Core/Libraries/Source/d3d8gles/include
+    )
+endif()
+
 add_subdirectory(WW3D2)
 add_subdirectory(WWAudio)
 add_subdirectory(WWDebug)
