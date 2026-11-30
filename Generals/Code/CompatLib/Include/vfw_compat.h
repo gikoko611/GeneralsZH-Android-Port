@@ -9,10 +9,12 @@
 
 #ifndef _WIN32
 
-// GeneralsX @build fbraz 10/02/2026 Bender
-// Need full RECT definition (not just forward declaration) for SetRect() function
-// DXVK windows_base.h provides complete RECT structure
+// Desktop Linux gets the Win32 RECT definition from DXVK. Android's
+// GLES port deliberately does not depend on DXVK; windows_compat.h defines
+// RECT before WWCommon.h includes this VFW stub.
+#if !defined(__ANDROID__)
 #include <windows_base.h>
+#endif
 
 #include "gdi_compat.h"  // For BITMAPINFOHEADER (already has RECT forward-decl)
 
