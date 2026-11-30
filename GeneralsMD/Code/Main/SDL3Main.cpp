@@ -54,6 +54,12 @@
 #include <filesystem>
 #include <string>
 #endif
+#if defined(__ANDROID__)
+// The backend-selection API is required by both Vulkan and GLES-only Android
+// builds. Keep this header outside the optional Adreno-tools guard.
+#include "d3d8gles.h"
+#endif
+
 #if defined(__ANDROID__) && defined(SAGE_ANDROID_ADRENOTOOLS)
 // Optional Adreno/Turnip custom Vulkan driver support is compiled only when
 // libadrenotools is enabled by the Android CMake preset.
@@ -61,9 +67,6 @@
 #include <dlfcn.h>
 #include <adrenotools/driver.h>
 #include <android/api-level.h>
-// GeneralsX @build Android port render-backend picker 07/09/2026 -
-// d3d8gles_ShouldUseVulkanBackend()/d3d8gles_ShouldUseANGLE(), see UseVulkanBackend()/UseANGLE() below.
-#include "d3d8gles.h"
 #endif
 #include <cstdlib>
 #include <cctype>
