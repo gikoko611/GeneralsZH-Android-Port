@@ -119,6 +119,12 @@ else()
             ${dxvk_SOURCE_DIR}/include/native/directx
             ${dxvk_SOURCE_DIR}/include/vulkan
         )
+        if(ANDROID)
+            # DXVK's d3d8.h includes <objbase.h>; use the Android COM ABI shim.
+            target_include_directories(d3d8lib INTERFACE
+                ${CMAKE_SOURCE_DIR}/Core/Libraries/Source/d3d8gles/include
+            )
+        endif()
     else()
         # Linux: DXVK pre-built steamrt tarball -- all headers flat in include/dxvk/
         target_include_directories(d3d8lib INTERFACE
