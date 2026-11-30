@@ -3044,12 +3044,7 @@ ChipsetType W3DShaderManager::getChipset()
 		::ZeroMemory(&did, sizeof(D3DADAPTER_IDENTIFIER8));
 	/*	HRESULT res = */ d3d8Interface->GetAdapterIdentifier(0,D3DENUM_NO_WHQL_LEVEL,&did);
 #if !defined(ANDROID)
-#if !defined(ANDROID)
 		*((LARGE_INTEGER*)&m_driverVersion) = did.DriverVersion;
-#else
-		// Android GLES has no Windows adapter driver version; keep the value neutral.
-		m_driverVersion = 0;
-#endif
 #else
 		// Android GLES has no Windows adapter driver version; keep the value neutral.
 		m_driverVersion = 0;
