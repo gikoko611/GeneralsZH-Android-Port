@@ -8,6 +8,12 @@ else()
     add_executable(z_generals WIN32)
 endif()
 
+# The GLES-only ARMv7 build has no DXVK source tree, so keep DXVK-specific
+# WSI headers out of SDL3Main.cpp while preserving the Vulkan Android build.
+if(ANDROID AND SAGE_ANDROID_GLES_ONLY)
+    target_compile_definitions(z_generals PRIVATE SAGE_ANDROID_GLES_ONLY=1)
+endif()
+
 # Use a binary name that doesn't conflict with original game.
 # GeneralsX @build BenderAI 15/02/2026 Linux branding update
 if("${CMAKE_SYSTEM}" MATCHES "Windows")
