@@ -2,6 +2,17 @@
 
 #include <string.h>  // For memset, used by GlobalMemoryStatus stub
 
+#if defined(__ANDROID__)
+// Win32-compatible zeroing helper used by legacy Direct3D wrapper code.
+#ifndef GX_ZERO_MEMORY_DEFINED
+#define GX_ZERO_MEMORY_DEFINED
+inline void ZeroMemory(void* destination, size_t length)
+{
+    memset(destination, 0, length);
+}
+#endif
+#endif
+
 // GeneralsX @build BenderAI 12/02/2026 Pre-define guards to prevent DXVK conflicts
 // CRITICAL: Define these BEFORE including windows_base.h so DXVK skips its incomplete versions!
 #if !defined(_WIN32) && !defined(__ANDROID__)
