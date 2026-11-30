@@ -24,7 +24,7 @@ jobs:
     env:
       ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/27.2.12479018
       VCPKG_ROOT: ${{ github.workspace }}/vcpkg
-      GX_BUILD_JOBS: 2
+      GX_BUILD_JOBS: 4
 
     steps:
       - name: Checkout repository and submodules
@@ -51,9 +51,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build pkg-config git curl zip unzip tar
 
+      - name: Cache vcpkg downloads and installed packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            vcpkg/downloads
+            vcpkg_installed
+          key: ${{ runner.os }}-vcpkg-armv7-${{ hashFiles('vcpkg.json', 'cmake/triplets/**', 'cmake/vcpkg-ports/**') }}
+          restore-keys: |
+            ${{ runner.os }}-vcpkg-armv7-
+
       - name: Bootstrap vcpkg
         run: |
-          git clone https://github.com/microsoft/vcpkg.git "$VCPKG_ROOT"
+          git clone --depth 1 https://github.com/microsoft/vcpkg.git "$VCPKG_ROOT"
           "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
 
       - name: Verify NDK toolchain
