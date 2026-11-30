@@ -26,6 +26,18 @@ if(SAGE_USE_DX8)
     GIT_TAG        7bddff8c01f5fb931c3cb73d4aa8e66d303d97bc
   )
   FetchContent_MakeAvailable(dx8)
+  # Android GLES supplies its own D3D8 implementation (d3d8gles). The
+  # min-dx8-sdk interface target also advertises Windows import libraries;
+  # those do not exist in the Android NDK and must not reach the final link.
+  if(ANDROID AND SAGE_ANDROID_GLES_ONLY AND TARGET d3d8lib)
+    get_target_property(_gx_android_dx8_libs d3d8lib INTERFACE_LINK_LIBRARIES)
+    if(_gx_android_dx8_libs)
+      list(REMOVE_ITEM _gx_android_dx8_libs d3d8 dinput8 dxguid)
+      set_target_properties(d3d8lib PROPERTIES
+        INTERFACE_LINK_LIBRARIES "${_gx_android_dx8_libs}")
+    endif()
+    unset(_gx_android_dx8_libs)
+  endif()
   message(STATUS "Using DirectX 8 SDK (Windows native)")
 
   # GeneralsX @bugfix Android port 16/09/2026 min-dx8-sdk's own CMakeLists.txt
