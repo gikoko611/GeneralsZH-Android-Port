@@ -84,9 +84,12 @@
 #include "SDL3GameEngine.h"
 #include "GeneratedVersion.h"  // GeneralsX @feature Android port 12/07/2026 ANDROID_CI_BUILD_NUMBER
 
-// DXVK WSI
+// DXVK's SDL3 WSI header is only present in the Vulkan/DXVK build.
+// The ARMv7 GLES-only configuration deliberately omits the DXVK source tree.
+#if !defined(SAGE_ANDROID_GLES_ONLY)
 #define DXVK_WSI_SDL3 1
 #include <wsi/native_wsi.h>
+#endif
 
 // CRITICAL SECTIONS (Linux needs these too)
 static CriticalSection critSec1;
