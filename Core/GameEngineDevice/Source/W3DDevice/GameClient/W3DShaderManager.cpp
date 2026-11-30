@@ -3043,7 +3043,12 @@ ChipsetType W3DShaderManager::getChipset()
 		D3DADAPTER_IDENTIFIER8 did;
 		::ZeroMemory(&did, sizeof(D3DADAPTER_IDENTIFIER8));
 	/*	HRESULT res = */ d3d8Interface->GetAdapterIdentifier(0,D3DENUM_NO_WHQL_LEVEL,&did);
+#if !defined(__ANDROID__)
 		*((LARGE_INTEGER*)&m_driverVersion) = did.DriverVersion;
+#else
+		// The Android GLES adapter shim does not expose the Windows driver version.
+		m_driverVersion = 0;
+#endif
 
 		if(did.VendorId == DC_NVIDIA_VENDOR_ID)
 		{
