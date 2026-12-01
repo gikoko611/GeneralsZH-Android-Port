@@ -62,6 +62,10 @@ public class ContentManagerActivity extends Activity {
             "Mods & Maps", R.drawable.ic_gzh_folder, null, null);
 
         status = UiKit.body(page, null);
+        status.setTextIsSelectable(true);
+        UiKit.button(page, UiKit.BTN_PRIMARY, R.drawable.ic_gzh_download,
+            "Game Data & Community Maps", () ->
+                startActivity(new Intent(this, GeneralsOnlineActivity.class)));
         UiKit.button(page, UiKit.BTN_PRIMARY, R.drawable.ic_gzh_folder,
             "Import .BIG mod", () -> openPicker(PICK_MOD));
         UiKit.button(page, UiKit.BTN_TONAL, R.drawable.ic_gzh_folder,
