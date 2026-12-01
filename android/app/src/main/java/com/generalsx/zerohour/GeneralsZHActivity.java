@@ -84,6 +84,21 @@ public class GeneralsZHActivity extends SDLActivity {
             args.add(safeInsets);
         }
         Intent intent = getIntent();
+        // The engine's -mod parser resolves relative paths against its user-data
+        // directory. ContentManagerActivity copies imported archives into the
+        // same external-files working directory before recording this path.
+        String activeMod = getSharedPreferences(SetupActivity.PREFS_NAME, MODE_PRIVATE)
+            .getString(ContentManagerActivity.PREF_ACTIVE_MOD, null);
+        if (activeMod != null && !activeMod.trim().isEmpty()) {
+            File modFile = new File(getExternalFilesDir(null), activeMod);
+            if (modFile.isFile()) {
+                args.add("-mod");
+                args.add(activeMod);
+                Log.i(TAG, "Launching with mod: " + activeMod);
+            } else {
+                Log.w(TAG, "Configured mod is missing; launching without it: " + activeMod);
+            }
+        }
         String replay = intent != null ? intent.getStringExtra(EXTRA_REPLAY) : null;
         if (replay == null || replay.isEmpty()) {
             return args.toArray(new String[0]);
