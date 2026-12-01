@@ -90,7 +90,7 @@ public class GeneralsZHActivity extends SDLActivity {
         String activeMod = getSharedPreferences(SetupActivity.PREFS_NAME, MODE_PRIVATE)
             .getString(ContentManagerActivity.PREF_ACTIVE_MOD, null);
         if (activeMod != null && !activeMod.trim().isEmpty()) {
-            File modFile = new File(getExternalFilesDir(null), activeMod);
+            File modFile = new File(DataPackInstaller.userDataDir(), activeMod);
             if (modFile.isFile()) {
                 args.add("-mod");
                 // parseMod accepts an absolute path; use it so the launcher does
