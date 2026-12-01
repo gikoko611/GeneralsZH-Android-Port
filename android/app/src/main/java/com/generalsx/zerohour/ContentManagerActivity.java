@@ -37,9 +37,10 @@ public class ContentManagerActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        root = getExternalFilesDir(null);
-        if (root == null) {
-            Toast.makeText(this, "App storage is unavailable", Toast.LENGTH_LONG).show();
+        // Match the native engine's Android user-data path (also used by DataPackInstaller).
+        root = DataPackInstaller.userDataDir();
+        if (root == null || (!root.isDirectory() && !root.mkdirs())) {
+            Toast.makeText(this, "Game data storage is unavailable", Toast.LENGTH_LONG).show();
             finish();
             return;
         }
