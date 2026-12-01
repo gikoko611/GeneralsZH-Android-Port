@@ -38,6 +38,11 @@ public class ContentManagerActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         root = getExternalFilesDir(null);
+        if (root == null) {
+            Toast.makeText(this, "App storage is unavailable", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
         buildUi();
     }
 
