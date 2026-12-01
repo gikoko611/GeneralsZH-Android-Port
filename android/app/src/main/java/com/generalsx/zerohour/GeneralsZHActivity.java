@@ -93,7 +93,9 @@ public class GeneralsZHActivity extends SDLActivity {
             File modFile = new File(getExternalFilesDir(null), activeMod);
             if (modFile.isFile()) {
                 args.add("-mod");
-                args.add(activeMod);
+                // parseMod accepts an absolute path; use it so the launcher does
+                // not depend on SDL and the engine resolving identical user-data roots.
+                args.add(modFile.getAbsolutePath());
                 Log.i(TAG, "Launching with mod: " + activeMod);
             } else {
                 Log.w(TAG, "Configured mod is missing; launching without it: " + activeMod);
