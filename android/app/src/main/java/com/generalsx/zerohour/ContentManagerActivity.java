@@ -56,7 +56,6 @@ public class ContentManagerActivity extends Activity {
             "Mods & Maps", R.drawable.ic_gzh_folder, null, null);
 
         status = UiKit.body(page, null);
-        page.addView(status);
         UiKit.button(page, UiKit.BTN_PRIMARY, R.drawable.ic_gzh_folder,
             "Import .BIG mod", () -> openPicker(PICK_MOD));
         UiKit.button(page, UiKit.BTN_TONAL, R.drawable.ic_gzh_folder,
