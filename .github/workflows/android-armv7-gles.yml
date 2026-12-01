@@ -81,7 +81,12 @@ jobs:
           name: generalszh-android-armv7-gles-engine
           if-no-files-found: warn
           path: |
+            # Keep the verified engine and every shared runtime dependency
+            # so the next packaging stage can audit/stage the complete ARMv7 JNI set.
             build/android-gles-armv7/**/libmain.so
+            build/android-gles-armv7/**/*.so
+            build/android-gles-armv7/**/java/org/libsdl/app/*.java
+            build/android-gles-armv7/libgamespy.so
             build/android-gles-armv7/CMakeCache.txt
             build/android-gles-armv7/compile_commands.json
             build/android-gles-armv7/CMakeFiles/CMakeError.log
