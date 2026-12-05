@@ -26,23 +26,6 @@ on:
   # usage for zero benefit. pull_request/workflow_dispatch (manual runs,
   # including the "publish a Release" path) are unaffected and still work
   # exactly as before.
-  # Build APKs automatically for the dedicated Redmi 9A ARMv7 port branch.
-  # This keeps the device-specific iteration loop independent of main.
-  push:
-    branches:
-      - port/armeabi-v7a-redmi9a
-    paths:
-      - 'android/**'
-      - 'GeneralsMD/**'
-      - 'Core/**'
-      - 'Dependencies/**'
-      - 'cmake/**'
-      - 'scripts/build/android/**'
-      - 'Patches/**'
-      - 'CMakeLists.txt'
-      - 'CMakePresets.json'
-      - 'vcpkg.json'
-      - '.github/workflows/build-android.yml'
   pull_request:
     branches:
       - main
