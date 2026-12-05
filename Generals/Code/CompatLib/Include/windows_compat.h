@@ -2,18 +2,29 @@
 
 #include <string.h>  // For memset, used by GlobalMemoryStatus stub
 
+#if defined(__ANDROID__)
+// Win32-compatible zeroing helper used by legacy Direct3D wrapper code.
+#ifndef GX_ZERO_MEMORY_DEFINED
+#define GX_ZERO_MEMORY_DEFINED
+inline void ZeroMemory(void* destination, size_t length)
+{
+    memset(destination, 0, length);
+}
+#endif
+#endif
+
 // GeneralsX @build BenderAI 12/02/2026 Pre-define guards to prevent DXVK conflicts
 // CRITICAL: Define these BEFORE including windows_base.h so DXVK skips its incomplete versions!
-#ifndef _WIN32
-#define _MEMORYSTATUS_DEFINED  // Tell DXVK: we'll provide the full 8-field MEMORYSTATUS later
-#define _IUNKNOWN_DEFINED      // Tell DXVK: we'll provide IUnknown via DECLARE_INTERFACE later
+#if !defined(_WIN32) && !defined(__ANDROID__)
+#define _MEMORYSTATUS_DEFINED  // DXVK supplies MEMORYSTATUS on desktop Linux.
+#define _IUNKNOWN_DEFINED      // DXVK supplies IUnknown on desktop Linux.
 #endif
 
 // GeneralsX @build BenderAI 12/02/2026 Include DXVK Windows types FIRST
 // CRITICAL: On Linux, DXVK provides core Windows types (WINBOOL, LARGE_INTEGER, PALETTEENTRY, etc.)
 // Must be included BEFORE our compatibility layer so d3d8types.h can find them!
-#ifndef _WIN32
-#include <windows_base.h>  // DXVK's minimal Windows API (DWORD, BOOL, WINBOOL, LARGE_INTEGER, etc.)
+#if !defined(_WIN32) && !defined(__ANDROID__)
+#include <windows_base.h>  // DXVK's minimal Windows API for desktop Linux builds.
 #endif
 
 #ifndef CALLBACK
@@ -64,6 +75,61 @@ static unsigned int GetDoubleClickTime()
 // bittype.h defines basic types (DWORD, ULONG, etc.)
 // types_compat.h adds Windows-specific types (HANDLE, HWND, etc.)
 #include "types_compat.h"
+
+// Android ARMv7 GLES does not use DXVK's windows_base.h. Supply the small
+// Win32 type surface required by min-dx8-sdk and the native D3D8->GLES shim.
+#if defined(__ANDROID__) && !defined(_WIN32)
+#ifndef WINBOOL
+typedef int WINBOOL;
+#endif
+// Use the canonical struct names: wnd_compat.h and gdi_compat.h
+// forward-declare struct RECT/POINT/SIZE (not tagRECT typedef aliases).
+#ifndef _GX_RECT_DEFINED
+#define _GX_RECT_DEFINED
+struct RECT { LONG left, top, right, bottom; };
+#endif
+#ifndef _GX_POINT_DEFINED
+#define _GX_POINT_DEFINED
+struct POINT { LONG x, y; };
+#endif
+#ifndef _GX_SIZE_DEFINED
+#define _GX_SIZE_DEFINED
+struct SIZE { LONG cx, cy; };
+#endif
+#ifndef _GX_PALETTEENTRY_DEFINED
+#define _GX_PALETTEENTRY_DEFINED
+typedef struct tagPALETTEENTRY {
+  BYTE peRed, peGreen, peBlue, peFlags;
+} PALETTEENTRY;
+#endif
+#ifndef _GX_RGNDATA_DEFINED
+#define _GX_RGNDATA_DEFINED
+typedef struct _RGNDATAHEADER {
+  DWORD dwSize, iType, nCount, nRgnSize;
+  RECT rcBound;
+} RGNDATAHEADER;
+typedef struct _RGNDATA {
+  RGNDATAHEADER rdh;
+  char Buffer[1];
+} RGNDATA;
+#endif
+#ifndef _GX_LARGE_INTEGER_DEFINED
+#define _GX_LARGE_INTEGER_DEFINED
+typedef union _LARGE_INTEGER {
+  struct { DWORD LowPart; LONG HighPart; };
+  long long QuadPart;
+} LARGE_INTEGER;
+#endif
+#ifndef E_POINTER
+#define E_POINTER ((HRESULT)0x80004003L)
+#endif
+#ifndef E_NOINTERFACE
+#define E_NOINTERFACE ((HRESULT)0x80004002L)
+#endif
+#ifndef E_FAIL
+#define E_FAIL ((HRESULT)0x80004005L)
+#endif
+#endif
 
 // GeneralsX @build BenderAI 10/02/2026 - Win32 window management API stubs
 #include "wnd_compat.h"

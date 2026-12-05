@@ -55,15 +55,18 @@
 #include <string>
 #endif
 #if defined(__ANDROID__)
-// GeneralsX @feature Android port 10/07/2026 Optional custom Vulkan driver
-// loading (Adreno/Turnip), see TryLoadCustomVulkanDriver() below.
+// The backend-selection API is required by both Vulkan and GLES-only Android
+// builds. Keep this header outside the optional Adreno-tools guard.
+#include "d3d8gles.h"
+#endif
+
+#if defined(__ANDROID__) && defined(SAGE_ANDROID_ADRENOTOOLS)
+// Optional Adreno/Turnip custom Vulkan driver support is compiled only when
+// libadrenotools is enabled by the Android CMake preset.
 #include <jni.h>
 #include <dlfcn.h>
 #include <adrenotools/driver.h>
 #include <android/api-level.h>
-// GeneralsX @build Android port render-backend picker 07/09/2026 -
-// d3d8gles_ShouldUseVulkanBackend()/d3d8gles_ShouldUseANGLE(), see UseVulkanBackend()/UseANGLE() below.
-#include "d3d8gles.h"
 #endif
 #include <cstdlib>
 #include <cctype>
@@ -84,9 +87,12 @@
 #include "SDL3GameEngine.h"
 #include "GeneratedVersion.h"  // GeneralsX @feature Android port 12/07/2026 ANDROID_CI_BUILD_NUMBER
 
-// DXVK WSI
+// DXVK's SDL3 WSI header is only present in the Vulkan/DXVK build.
+// The ARMv7 GLES-only configuration deliberately omits the DXVK source tree.
+#if !defined(SAGE_ANDROID_GLES_ONLY)
 #define DXVK_WSI_SDL3 1
 #include <wsi/native_wsi.h>
+#endif
 
 // CRITICAL SECTIONS (Linux needs these too)
 static CriticalSection critSec1;
@@ -282,7 +288,7 @@ static void FilterPipeWireOpenAL()
 	#endif
 }
 
-#if defined(__ANDROID__)
+#if defined(__ANDROID__) && defined(SAGE_ANDROID_ADRENOTOOLS)
 /**
  * TryLoadCustomVulkanDriver
  *
@@ -434,7 +440,7 @@ static void TryLoadCustomVulkanDriver(const char *internalPath)
 	fprintf(stderr, "INFO: Loaded custom Vulkan driver '%s' via libadrenotools (hookLibDir=%s)\n",
 	        driverName, hookLibDir.c_str());
 }
-#endif // __ANDROID__
+#endif // __ANDROID__ && SAGE_ANDROID_ADRENOTOOLS
 
 /**
  * CreateGameEngine
@@ -1144,7 +1150,7 @@ int main(int argc, char* argv[])
 		}
 		FilterPipeWireOpenAL();
 
-#if defined(__ANDROID__)
+#if defined(__ANDROID__) && defined(SAGE_ANDROID_ADRENOTOOLS)
 		if (useVulkan) {
 			// Must run before SDL_Vulkan_LoadLibrary()/DXVK's own internal
 			// dlopen("libvulkan.so") below -- see TryLoadCustomVulkanDriver().

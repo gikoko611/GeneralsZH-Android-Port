@@ -261,6 +261,14 @@ target_include_directories(z_gameenginedevice PUBLIC
     Include
 )
 
+# min-dx8-sdk's d3d8.h includes the Android COM ABI shim. This target
+# compiles W3DDevice sources that include D3D8 headers directly.
+if(ANDROID)
+    target_include_directories(z_gameenginedevice PRIVATE
+        ${CMAKE_SOURCE_DIR}/Core/Libraries/Source/d3d8gles/include
+    )
+endif()
+
 target_precompile_headers(z_gameenginedevice PRIVATE
     [["Utility/CppMacros.h"]] # Must be first, to be removed when abandoning VC6
     [["Common/STLTypedefs.h"]]

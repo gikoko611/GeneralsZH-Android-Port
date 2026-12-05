@@ -270,4 +270,7 @@ target_link_libraries(corei_ww3d2 INTERFACE
     $<$<PLATFORM_ID:Linux>:Fontconfig::Fontconfig>
     $<$<PLATFORM_ID:Darwin>:Fontconfig::Fontconfig>
     $<$<PLATFORM_ID:Darwin>:Iconv::Iconv>
+    # The Android GLES-only preset statically embeds the D3D8 compatibility
+    # renderer in libmain.so; no libdxvk_d3d8.so is required at runtime.
+    $<$<AND:$<PLATFORM_ID:Android>,$<BOOL:${SAGE_ANDROID_GLES_ONLY}>>:d3d8gles>
 )

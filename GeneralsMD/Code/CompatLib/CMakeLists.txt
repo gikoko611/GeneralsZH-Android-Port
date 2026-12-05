@@ -57,6 +57,15 @@ target_include_directories(d3dx8 PUBLIC
 # Link d3dx8 to d3d8lib to get DirectX8 headers (min-dx8-sdk or DXVK)
 target_link_libraries(d3dx8 PUBLIC d3d8lib)
 
+# d3dx8_compat.cpp includes <d3d8.h> directly; ensure the Android COM shim
+# is on this target's own compile line (INTERFACE usage requirements from the
+# d3d8lib/d3dx8 static-library cycle are not applied to this source file).
+if(ANDROID)
+    target_include_directories(d3dx8 PRIVATE
+        ${CMAKE_SOURCE_DIR}/Core/Libraries/Source/d3d8gles/include
+    )
+endif()
+
 # GeneralsX @bugfix Android port 16/09/2026 Every consumer of D3DX8 symbols
 # (WW3D2's missingtexture.cpp, surfaceclass.cpp, pointgr.cpp, sortingrenderer.cpp,
 # dx8wrapper.cpp, dx8fvf.cpp, ...) links d3d8lib for its headers but never
@@ -119,6 +128,12 @@ else()
             ${dxvk_SOURCE_DIR}/include/native/directx
             ${dxvk_SOURCE_DIR}/include/vulkan
         )
+        if(ANDROID)
+            # DXVK's d3d8.h includes <objbase.h>; use the Android COM ABI shim.
+            target_include_directories(d3d8lib INTERFACE
+                ${CMAKE_SOURCE_DIR}/Core/Libraries/Source/d3d8gles/include
+            )
+        endif()
     else()
         # Linux: DXVK pre-built steamrt tarball -- all headers flat in include/dxvk/
         target_include_directories(d3d8lib INTERFACE

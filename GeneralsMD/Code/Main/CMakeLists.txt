@@ -8,6 +8,12 @@ else()
     add_executable(z_generals WIN32)
 endif()
 
+# The GLES-only ARMv7 build has no DXVK source tree, so keep DXVK-specific
+# WSI headers out of SDL3Main.cpp while preserving the Vulkan Android build.
+if(ANDROID AND SAGE_ANDROID_GLES_ONLY)
+    target_compile_definitions(z_generals PRIVATE SAGE_ANDROID_GLES_ONLY=1)
+endif()
+
 # Use a binary name that doesn't conflict with original game.
 # GeneralsX @build BenderAI 15/02/2026 Linux branding update
 if("${CMAKE_SYSTEM}" MATCHES "Windows")
@@ -56,7 +62,7 @@ endif()
 # itself since TryLoadCustomVulkanDriver() in SDL3Main.cpp must call
 # adrenotools_open_libvulkan() before DXVK's separately-built .so gets a
 # chance to dlopen the stock libvulkan.so on its own.
-if(ANDROID)
+if(ANDROID AND NOT SAGE_ANDROID_GLES_ONLY AND TARGET adrenotools)
     target_link_libraries(z_generals PRIVATE adrenotools)
 endif()
 

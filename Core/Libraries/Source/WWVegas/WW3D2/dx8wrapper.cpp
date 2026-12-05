@@ -1257,11 +1257,17 @@ void DX8Wrapper::Enumerate_Devices()
 			desc.set_driver_name(id.Driver);
 
 			char buf[64];
+#if defined(__ANDROID__)
+			// The GLES compatibility adapter does not expose a native D3D driver version.
+			// Keep the device enumeration path valid without reading a Windows-only field.
+			strcpy(buf, "0.0.0.0");
+#else
 			sprintf(buf,"%d.%d.%d.%d", //"%04x.%04x.%04x.%04x",
 				HIWORD(id.DriverVersion.HighPart),
 				LOWORD(id.DriverVersion.HighPart),
 				HIWORD(id.DriverVersion.LowPart),
 				LOWORD(id.DriverVersion.LowPart));
+#endif
 
 			desc.set_driver_version(buf);
 

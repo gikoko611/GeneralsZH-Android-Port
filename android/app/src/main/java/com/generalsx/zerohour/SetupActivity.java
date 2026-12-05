@@ -203,6 +203,7 @@ public class SetupActivity extends Activity {
         addPlainButton(root, getString(R.string.setup_button_select_game_folder), this::onSelectGameFolder);
         addPlainButton(root, getString(R.string.setup_button_view_logs), this::onViewLogs);
         addPlainButton(root, getString(R.string.setup_button_launch_game), this::onLaunchGame);
+        addPlainButton(root, "Mods & Maps", () -> startActivity(new Intent(this, ContentManagerActivity.class)));
         addPlainButton(root, getString(R.string.setup_button_clear_game_folder), this::onClearGameFolder);
     }
 
@@ -423,6 +424,8 @@ public class SetupActivity extends Activity {
         // The one thing this app exists to do, as the first thing on it.
         UiKit.button(page, UiKit.BTN_PRIMARY, R.drawable.ic_gzh_play,
             getString(R.string.setup_button_launch_game), this::onLaunchGame);
+        UiKit.button(page, UiKit.BTN_TONAL, R.drawable.ic_gzh_folder,
+            "Mods & Maps", () -> startActivity(new Intent(this, ContentManagerActivity.class)));
 
         LinearLayout folder = UiKit.card(page);
         UiKit.sectionHeader(folder, R.drawable.ic_gzh_folder,

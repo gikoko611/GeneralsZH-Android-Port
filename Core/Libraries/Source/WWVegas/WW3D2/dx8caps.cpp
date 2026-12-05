@@ -546,10 +546,21 @@ void DX8Caps::Compute_Caps(WW3DFormat display_format, const D3DADAPTER_IDENTIFIE
 	DXLOG(("Driver: %s\r\n",adapter_id.Driver));
 
 	DriverDLL=adapter_id.Driver;
+	// The Android GLES backend uses the min-dx8-sdk compatibility headers,
+	// whose D3DADAPTER_IDENTIFIER8 intentionally omits the Windows LARGE_INTEGER
+	// DriverVersion member. Driver version heuristics are Windows-driver-specific
+	// and do not apply to Android's GLES renderer.
+#if defined(__ANDROID__)
+	int Product = 0;
+	int Version = 0;
+	int SubVersion = 0;
+	DriverBuildVersion = 0;
+#else
 	int Product = HIWORD(adapter_id.DriverVersion.HighPart);
 	int Version = LOWORD(adapter_id.DriverVersion.HighPart);
 	int SubVersion = HIWORD(adapter_id.DriverVersion.LowPart);
 	DriverBuildVersion = LOWORD(adapter_id.DriverVersion.LowPart);
+#endif
 
 	DXLOG(("Product=%d, Version=%d, SubVersion=%d, Build=%d\r\n",Product, Version, SubVersion, DriverBuildVersion));
 

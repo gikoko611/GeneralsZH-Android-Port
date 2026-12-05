@@ -28,6 +28,9 @@ target_include_directories(d3d8gles PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
+# Android GLES builds use the local COM shim in include/objbase.h and
+# CompatLib's Android compatibility headers. Do not add MinGW headers here.
+
 # D3D8 headers come from the same DXVK checkout our own D3D8 code already
 # uses (d3d8lib, see GeneralsMD/Code/CompatLib/CMakeLists.txt); Win32 shim
 # types (HWND, WINAPI, DWORD, ...) come from CompatLib transitively through
