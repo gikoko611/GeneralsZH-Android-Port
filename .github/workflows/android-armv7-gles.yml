@@ -14,7 +14,6 @@ on:
       - 'android/**'
       - 'scripts/build/android/build-armv7-gles.sh'
       - 'scripts/build/android/package-android-zh-armv7-gles.sh'
-      - 'android/**'
       - '.github/workflows/android-armv7-gles.yml'
 
 permissions:
