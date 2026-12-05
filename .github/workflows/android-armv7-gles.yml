@@ -12,6 +12,8 @@ on:
       - 'GeneralsMD/**'
       - 'Generals/Code/CompatLib/**'
       - 'scripts/build/android/build-armv7-gles.sh'
+      - 'scripts/build/android/package-android-zh-armv7-gles.sh'
+      - 'android/**'
       - '.github/workflows/android-armv7-gles.yml'
 
 permissions:
@@ -73,6 +75,22 @@ jobs:
 
       - name: Build Zero Hour ARMv7 engine with GLES
         run: bash ./scripts/build/android/build-armv7-gles.sh
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Package installable ARMv7 GLES APK
+        run: bash ./scripts/build/android/package-android-zh-armv7-gles.sh
+
+      - name: Upload ARMv7 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeneralsZH-Android-ARMv7-GLES
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Upload engine and build diagnostics
         if: always()
