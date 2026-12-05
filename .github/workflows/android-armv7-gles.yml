@@ -42,6 +42,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Install Android SDK and NDK
         uses: android-actions/setup-android@v3
         with:
@@ -93,6 +96,16 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Package installable ARMv7 APK
+        run: bash ./scripts/build/android/package-android-armv7-gles.sh
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: generalszh-android-armv7-gles-apk
+          if-no-files-found: error
+          path: android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload engine and build diagnostics
         if: always()
