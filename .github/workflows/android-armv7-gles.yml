@@ -72,7 +72,21 @@ jobs:
 
       - name: Bootstrap vcpkg
         run: |
-          git clone https://github.com/microsoft/vcpkg.git "$VCPKG_ROOT"
+          set -euo pipefail
+          # The cache restore creates vcpkg/downloads before the repository
+          # itself exists, so cloning directly into VCPKG_ROOT fails because
+          # git clone requires an empty destination. Clone beside it, preserve
+          # the cached downloads directory, then atomically replace the stub.
+          if [[ ! -f "$VCPKG_ROOT/.git/config" ]]; then
+            TMP_VCPKG="${RUNNER_TEMP}/vcpkg-source"
+            rm -rf "$TMP_VCPKG"
+            git clone https://github.com/microsoft/vcpkg.git "$TMP_VCPKG"
+            if [[ -d "$VCPKG_ROOT/downloads" ]]; then
+              mv "$VCPKG_ROOT/downloads" "$TMP_VCPKG/downloads"
+            fi
+            rm -rf "$VCPKG_ROOT"
+            mv "$TMP_VCPKG" "$VCPKG_ROOT"
+          fi
           "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
 
       - name: Verify NDK toolchain
